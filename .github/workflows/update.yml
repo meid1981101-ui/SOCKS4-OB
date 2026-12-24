@@ -17,33 +17,35 @@ jobs:
 
       - name: Fetch and update proxies
         run: |
-          curl -s "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&protocol=socks4&proxy_format=ipport&format=text&timeout=2000" > all.txt
-          curl -s "https://github.com/murtaja89/public-proxies/raw/refs/heads/main/proxies_all.txt" >> all.txt
-          curl -s "https://spys.me/socks.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/jetkai/proxy-list/refs/heads/main/online-proxies/txt/proxies-socks4.txt" >> all.txt
-          curl -s "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&protocol=socks4&proxy_format=ipport&format=text&timeout=20000" >> all.txt
-          curl -s "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks4/data.txt" >> all.txt
-          curl -s "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks4/data.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt" >> all.txt
-          curl -s "hhttps://raw.githubusercontent.com/ClearProxy/checked-proxy-list/main/socks4/raw/all.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/officialputuid/ProxyForEveryone/refs/heads/main/socks4/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks4/global/socks4_checked.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/refs/heads/main/Unstable/socks4.txt" >> all.txt      
-          curl -s "https://raw.githubusercontent.com/SevenworksDev/proxy-list/main/proxies/unknown.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/VPSLabCloud/VPSLab-Free-Proxy-List/refs/heads/main/socks4_all.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/parserpp/ip_ports/refs/heads/main/proxyinfo.txt" >> all.txt
-          curl -s "https://github.com/Anonym0usWork1221/Free-Proxies/raw/refs/heads/main/proxy_files/socks4_proxies.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/ObcbO/getproxy/master/file/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/TuanMinPay/live-proxy/master/socks4.txt" >> all.txt
-          curl -s "https://raw.githubusercontent.com/casals-ar/proxy-list/refs/heads/main/socks4" >> all.txt
-          curl -s "https://raw.githubusercontent.com/ProxyScraper/ProxyScraper/refs/heads/main/socks4.txt" >> all.txt 
-          grep -Eo '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}:[0-9]{2,5}' all.txt | sort -u -o all.txt
-          
+          set -e
+          rm -f raw.txt
+          curl -fsSL "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&protocol=socks4&proxy_format=ipport&format=text&timeout=2000" >> raw.txt || true
+          curl -fsSL "https://github.com/murtaja89/public-proxies/raw/refs/heads/main/proxies_all.txt" >> raw.txt || true
+          curl -fsSL "https://spys.me/socks.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/jetkai/proxy-list/refs/heads/main/online-proxies/txt/proxies-socks4.txt" >> raw.txt || true
+          curl -fsSL "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&protocol=socks4&proxy_format=ipport&format=text&timeout=20000" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks4/data.txt" >> raw.txt || true
+          curl -fsSL "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks4/data.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/ClearProxy/checked-proxy-list/main/socks4/raw/all.txt" >> raw.txt || true
+          curl -fsSL "https://officialputuid/ProxyForEveryone/refs/heads/main/socks4/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks4/global/socks4_checked.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/refs/heads/main/Unstable/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/SevenworksDev/proxy-list/main/proxies/unknown.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/VPSLabCloud/VPSLab-Free-Proxy-List/refs/heads/main/socks4_all.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/parserpp/ip_ports/refs/heads/main/proxyinfo.txt" >> raw.txt || true
+          curl -fsSL "https://github.com/Anonym0usWork1221/Free-Proxies/raw/refs/heads/main/proxy_files/socks4_proxies.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/r00tee/Proxy-List/main/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/TuanMinPay/live-proxy/master/socks4.txt" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/casals-ar/proxy-list/refs/heads/main/socks4" >> raw.txt || true
+          curl -fsSL "https://raw.githubusercontent.com/ProxyScraper/ProxyScraper/refs/heads/main/socks4.txt" >> raw.txt || true
+
+          grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}:[0-9]{2,5}' raw.txt | sort -u > all.txt
+          rm -f raw.txt
 
       - name: Commit and push updated file
         run: |
@@ -51,4 +53,8 @@ jobs:
           git config --local user.name "GitHub Action"
           date -u > timestamp.txt
           git add all.txt timestamp.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update SOCKS4 proxy list and keepalive timestamp" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update SOCKS4 proxy list and keepalive timestamp"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push
+          fi
